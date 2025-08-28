@@ -80,8 +80,8 @@ body{
     color: #28a745;
 }
 .answer-btn.incorrect{
-    background-color: #e6fff0;
-    border-color: #ffbdbd;
+    background-color: #f3717e;
+    border-color: #dd616d;
     color: #dc3545;
 }
 .progress-bar{
