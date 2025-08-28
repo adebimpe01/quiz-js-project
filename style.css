@@ -10,15 +10,13 @@ body{
     align-items: center;
     min-height: 100vh;
     padding: 1rem;
-    font-family: serif;
+    font-family: sans-serif;
 }
 .container{
     background-color: white;
     border-radius: 1rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     width: 100%;
-    min-width: 600px;
-    overflow: hidden;
     position: relative;
 }
 /* SCREEN */
@@ -62,26 +60,26 @@ body{
         gap: 10px;
         margin-bottom: 25px;
     }
-.answers-btn{
-    background-color: #f8f0e5;
+.answer-btn{
+    background-color: #e86a33;
     color: #333;
-    border: 2px solid #eabdc8;
+    border: 2px solid #e86a33;
     border-radius: 10px;
     padding: 1rem;
     cursor: pointer;
     text-align: left;
     transition: all 0.3s ease;
 }
-.answers-btn:hover{
-    background-color: #eabdc8;
+.answer-btn:hover{
+    background-color: #da7449;
     border-color: #dac0ae;
 }
-.answers-btn.correct{
+.answer-btn.correct{
     background-color: #e6fff0;
     border-color: #a3f0c4;
     color: #28a745;
 }
-.answers-btn.incorrect{
+.answer-btn .incorrect{
     background-color: #e6fff0;
     border-color: #ffbdbd;
     color: #dc3545;
@@ -153,3 +151,4 @@ button:hover{
             font-size: 1rem;
         }
     }
+    

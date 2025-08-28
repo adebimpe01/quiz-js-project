@@ -61,8 +61,100 @@ const quizQuestions = [
             {text: "Ag", correct: false},
         ], 
     },
-]
+          {
+            question: "What is the capital of Canada",
+        answer: [
+            {text: "Toronto", correct: false},
+            {text: "Ottawa", correct: true},
+            {text: "Vancouver", correct: true},
+            {text: "montreal", correct: false},
+        ], 
+    },
+          {
+            question: "What does HTML stands for",
+        answer: [
+            {text: "Hyperlinks and Text Markup Language", correct: false},
+            {text: "Home Tools Marup Language", correct: false},
+            {text: "Hyper Text Markup Language", correct: true},
+            {text: "Hyper Text Manage Language", correct: false},
+        ], 
+    },
+  {
+    question: "Which language is used for styling web pages?",
+    answer: [
+      { text: "HTML", correct: false },
+      { text: "JQuery", correct: false },
+      { text: "CSS", correct: true },
+      { text: "XML", correct: false }
+    ]
+  },
+  {
+    question: "What does CSS stand for?",
+    answer: [
+      { text: "Colorful Style Sheets", correct: false },
+      { text: "Creative Style Sheets", correct: false },
+      { text: "Cascading Style Sheets", correct: true },
+      { text: "Computer Style Sheets", correct: false }
+    ]
+  },
+  {
+    question: "Which symbol is used for comments in JavaScript?",
+    answer: [
+      { text: "//", correct: true },
+      { text: "<!--", correct: false },
+      { text: "/* */", correct: false },
+      { text: "#", correct: false }
+    ]
+  },
+  {
+    question: "What is the correct way to write a JavaScript array?",
+    answer: [
+      { text: "var colors = (1:'red', 2:'green')", correct: false },
+      { text: "var colors = ['red', 'green']", correct: true },
+      { text: "var colors = 'red', 'green'", correct: false },
+      { text: "var colors = 1 = ('red'), 2 = ('green')", correct: false }
+    ]
+  },
+  {
+    question: "Which event occurs when the user clicks on an HTML element?",
+    answer: [
+      { text: "onmouseclick", correct: false },
+      { text: "onmouseover", correct: false },
+      { text: "onchange", correct: false },
+      { text: "onclick", correct: true }
+    ]
+  },
+  {
+    question: "Which company developed JavaScript?",
+    answer: [
+      { text: "Mozilla", correct: false },
+      { text: "Netscape", correct: true },
+      { text: "Sun Microsystems", correct: false },
+      { text: "Oracle", correct: false }
+    ]
+  },
+  {
+    question: "How do you create a function in JavaScript?",
+    answer: [
+      { text: "function = myFunction()", correct: false },
+      { text: "function:myFunction()", correct: false },
+      { text: "function myFunction()", correct: true },
+      { text: "create myFunction()", correct: false }
+    ]
+  },
+  {
+    question: "Which operator is used to assign a value to a variable?",
+    answer: [
+      { text: "*", correct: false },
+      { text: "-", correct: false },
+      { text: "=", correct: true },
+      { text: "+", correct: false }
+    ]
+  }
+];
+
 // QUIZ STATE VARS
+let selectedQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let answersDisabled = false;
@@ -82,23 +174,30 @@ function startQuiz(){
     currentQuestionIndex = 0;
     score = 0;
     scoreSpan.textContent = 0;
+    // randomly select 5 questions
+    selectedQuestions = quizQuestions
+    .sort(() => Math.random() - 0.5)
+    .slice(0,5);
+
+    totalQuestionsSpan.textContent = selectedQuestions.length;
+    maxScoreSpan.textContent = selectedQuestions.length;
 
     startScreen.classList.remove("active");
     quizScreen.classList.add("active");
 
-    showQuestion()
+   showQuestion()
 }
 
 function showQuestion(){
     // reset state
     answersDisabled = false
 
-    const currentQuestion = quizQuestions[currentQuestionIndex]
+    const currentQuestion = selectedQuestions[currentQuestionIndex]
 
     currentQuestionSpan.textContent = currentQuestionIndex + 1
 
     const progressPercent = (currentQuestionIndex / 
-        quizQuestions.length) * 100;
+        selectedQuestions.length) * 100;
     progressBar.style.width = progressPercent + "%"
 
     questionText.textContent = currentQuestion.question
@@ -130,7 +229,7 @@ function selectAnswer(event){
     const isCorrect = selectedButton.dataset.correct === "true"
 
 // Here Array.from() is used to convert the nodeList returned by answersContainer.
-// children into an Array, this si because thr NodeList is not an array and we need to use the forEach method
+// children into an Array, this is because the NodeList is not an array and we need to use the forEach method
     Array.from(answersContainer.children).forEach(button =>{
     if(button.dataset.correct ==="true"){
         button.classList.add("correct");
@@ -147,7 +246,7 @@ setTimeout(() => {
     currentQuestionIndex++;
 
     // check if there are other questions or if the quiz is over
-    if(currentQuestionIndex < quizQuestions.length){
+    if(currentQuestionIndex < selectedQuestions.length){
         showQuestion()
     } else {
         showResults()
